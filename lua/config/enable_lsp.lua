@@ -180,6 +180,7 @@ end
 -- This is the beginning of the LSP setup process.
 -- ---------------------------------------------------------------
 -- [1]: [recommended] Keybindings are activated via LspAttach event, below.
+-- The keybinding are set in the autocommand defined next.
 -- [2]: [optional] Configure the way diagnostics are displayed.
 setup_diagnostics()
 -- [3]: [optional] Customize the behavior of any LSP handler.
@@ -190,7 +191,7 @@ setup_default_config() -- partial configuration, the rest is done 'per server'.
 if #servers > 0 then
   vim.lsp.enable(servers)
 else
-  utils.log("No LSP server enabled, sorry", vim.log.levels.WARN)
+  vim.notify("No LSP server enabled, sorry", vim.log.levels.WARN)
 end
 
 -- ========================[ Autocommands Definition ]==================================
