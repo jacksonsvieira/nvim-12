@@ -26,9 +26,9 @@ require("plugins.programming.nvim-treesitter")
 require("plugins.programming.todo-comments")
 -- require("plugins.programming.aerial")
 -- require("plugins.programming.colorizer")
--- require("plugins.programming.conform")
+require("plugins.programming.conform")
 -- require("plugins.programming.trouble")
--- require("plugins.programming.nvim-ufo")
+require("plugins.programming.nvim-ufo")
 -- require("plugins.programming.nvim-lint")
 
 -- =========================================================

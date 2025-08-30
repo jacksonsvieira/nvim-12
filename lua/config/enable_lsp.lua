@@ -14,9 +14,6 @@
 --
 -- Note Client:on_attach() is defined for each server config.
 
--- -- Load aux library.
--- local utils = require("config.lsp_utils")
-
 -- List of servers to enable.
 local servers = {
   "lua_ls",
@@ -202,7 +199,7 @@ vim.api.nvim_create_autocmd({ "LspAttach" }, {
     setup_keymaps(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     -- =========================================================================
-    -- Use code below only if you want to rely on omni-complete (C-X,C-O)
+    -- Use code below **only** if you want to rely on omni-complete (C-X,C-O)
     -- rather than any external autocomplete plugin, such as `blink`.
     -- =========================================================================
     -- if client and client:supports_method("textDocument/completion") then
@@ -217,23 +214,23 @@ vim.api.nvim_create_autocmd({ "LspAttach" }, {
     --   })
     -- end
 
-    -- Auto-format ("lint") on save.
-    -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
-    if client and not client:supports_method('textDocument/willSaveWaitUntil')
-        and client:supports_method('textDocument/formatting') then
-      vim.api.nvim_create_autocmd('BufWrite', {
-        group = vim.api.nvim_create_augroup('my.lsp', { clear = false }),
-        buffer = args.buf,
-        callback = function()
-          -- Check first if I toggled on/off formatting manually.
-          if vim.g.disable_autoformat or vim.b[args.buf].disable_autoformat then
-            return
-          end
-          -- Formattin on save is toggle ON, then proceed.
-          vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
-        end,
-      })
-    end
+    -- -- Auto-format ("lint") on save.
+    -- -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
+    -- if client and not client:supports_method('textDocument/willSaveWaitUntil')
+    --     and client:supports_method('textDocument/formatting') then
+    --   vim.api.nvim_create_autocmd('BufWrite', {
+    --     group = vim.api.nvim_create_augroup('my.lsp', { clear = false }),
+    --     buffer = args.buf,
+    --     callback = function()
+    --       -- Check first if I toggled on/off formatting manually.
+    --       if vim.g.disable_autoformat or vim.b[args.buf].disable_autoformat then
+    --         return
+    --       end
+    --       -- Formattin on save is toggle ON, then proceed.
+    --       vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
+    --     end,
+    --   })
+    -- end
   end,
 })
 

@@ -6,7 +6,8 @@ vim.opt.autoread = true                                                     -- f
 vim.opt.background =
 "dark"                                                                      -- adjusts the default color groups for that background type.
 vim.opt.backup = false                                                      -- creates a backup file
-vim.opt.clipboard = "unnamedplus"                                           -- allows neovim to access the system clipboard
+vim.opt.clipboard =
+"unnamedplus"                                                               -- allows neovim to access the system clipboard
 vim.opt.cmdheight = 1                                                       -- more space in the neovim command line for displaying messages
 vim.opt.completeopt = { "fuzzy", "menu", "menuone", "preview", "noinsert" } -- mostly just for cmp
 vim.opt.conceallevel = 0                                                    -- so that `` is visible in markdown files
@@ -36,6 +37,7 @@ vim.opt.scrolloff = 2         -- sets offset to scroll
 vim.opt.shiftwidth = 2        -- the number of spaces inserted for each indentation
 vim.opt.showmode = true       -- we don't need to see things like -- INSERT -- anymore it's already in the statusline.
 vim.opt.showtabline = 2       -- 0: never 1: only if 2 or more 2: always show tabs
+vim.opt.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 vim.opt.sidescroll = 1        -- the minimal number or columns to scroll horizontally.
 vim.opt.sidescrolloff = 2     -- the minimal number of screen columns to keep to the left/right of the cursor.
 vim.opt.signcolumn = "yes"    -- always show the sign column, otherwise it would shift the text each time
