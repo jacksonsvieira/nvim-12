@@ -28,7 +28,7 @@
 
 -- Adicionar os plugins necessários
 vim.pack.add({
-  { src = "https://github.com/saghen/blink.cmp",            version = "1.*" },
+  { src = "https://github.com/saghen/blink.cmp", version = "v1.6.0" },
   { src = "https://github.com/rafamadriz/friendly-snippets" },
   -- { src = "https://github.com/L3MON4D3/LuaSnip" },
   -- { src = "https://github.com/folke/lazydev.nvim" },
@@ -108,8 +108,8 @@ blink.setup({
       border = { "╭", "─", "╮", "│", "╯", "─", "╰", "│" },
       draw = {
         columns = {
-          { "kind_icon", "kind",              gap = 1 },
-          { "label",     "label_description", gap = 1, "source_name" },
+          { "kind_icon", "kind", gap = 1 },
+          { "label", "label_description", gap = 1, "source_name" },
         },
         -- From recipies: https://cmp.saghen.dev/recipes.html#completion-menu-drawing
         components = {

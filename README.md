@@ -58,12 +58,23 @@ which was introduced in version 0.12.
 
 ## Running Neovim 0.12
 
-To get the Neovim 0.12 you will need to compile from source the [**nightly**](https://github.com/neovim/neovim/releases/tag/nightly) branch.
+To get the Neovim 0.12 you will need to compile from source the
+[**nightly**](https://github.com/neovim/neovim/releases/tag/nightly) branch.
 
-Then copy the executable to some other place than your orignal (stable) version.
+If you just want to try out this config and want to keep your stable version of
+Neovim, then copy the executable to some other place than your orignal (stable)
+version.
 For instance, install it in `/opt/neovim12/bin/`
 
-If you just want to try out this config, then copy this repo to you `$HOME/.config/` folder.
+```bash
+git clone https://github.com/neovim/neovim
+cd neovimm
+git checkout nightly
+make CMAKE_BUILD_TYPE=RelWithDebInfo CMAKE_INSTALL_PREFIX=/opt/neovim12/bin
+sudo make install
+```
+
+Next, copy this repo to you `$HOME/.config/` folder.
 Remember to use a folder name different from `nvim`, so you can preserve your own config.
 
 ```bash
@@ -78,7 +89,7 @@ alias nv="NVIM_APPNAME=neoslim /opt/neovim12/bin/nvim"
 ```
 
 Where `neoslim` is the folder where this config lives
-(`$HOME/.config/neoslim`), and you installed `nvim` in `/opt/neovim12/bin`.
+(e.g. `$HOME/.config/neoslim`), and you installed `nvim` in `/opt/neovim12/bin`.
 
 Now run `nv file.cpp` to test the config.
 
@@ -159,7 +170,7 @@ It creates the commands
 
 ## Plugin loading structure
 
-I created a lua file for each plugin I want to add, with the following overeall
+I created a lua file for each plugin I want to add, with the following overall
 structure:
 
 ```lua
@@ -224,7 +235,7 @@ interface (GUI).
 
 - Source: [max397574/better-escape.nvim](https://github.com/max397574/better-escape.nvim)
 
-If you want to remove this plugin and keep the same funcionality, create the following keybindings:
+If you want to remove this plugin and keep the same functionality, create the following keybindings:
 
 ```lua
 -- Escape from Insertion into Normal mode.
@@ -463,7 +474,8 @@ This is an optional plugin.
 
 - Source: [https://github.com/folke/trouble.nvim](https://github.com/folke/trouble.nvim).
 
-If you want to remove this plugin, create a new keybinding that call one of the `snack`'s picker.
+If you want to remove this plugin, create a new keybinding that call one of the
+`snack`'s picker.
 
 ```lua
 vim.keymap.set('n', '<leader>ld', function() Snacks.picker.diagnostics() end, { noremap = true, silent = true, desc = "LSP Diagnostics" })
@@ -537,6 +549,7 @@ Here is how the `lsp` folder was organized:
 │   ├── texlab.lua          --> LSP for Latex language
 │   └── marksman.lua        --> LSP for markdown files
 ```
+
 ## 3. Enable the servers
 
 The last step is to enable the servers you've configured.
@@ -555,10 +568,11 @@ Your LSP configuration should be good to go.
 
 > [!tip]
 > To check whether the LSP server has been successfully assigned to the client, run the following command:
-> 
+>
 > ```lua
 > :checkhealth lsp
 > ```
+>
 > Look for the session `vim.lsp: Active Clients`.
 
 To learn more on how to setup LSP, access the excellent Neovim documentation on
