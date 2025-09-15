@@ -10,7 +10,61 @@ require("mini.icons").setup({})
 -- ===============================================================================
 local statusline = require("mini.statusline")
 -- Set use_icons to true if you have a Nerd Font
-statusline.setup({ use_icons = vim.g.have_nerd_font })
+statusline.setup({
+  use_icons = vim.g.have_nerd_font,
+  -- content = {
+  --   active = function()
+  --     local MiniStatusline = require("mini.statusline")
+  --     local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+  --     local git = MiniStatusline.section_git({ trunc_width = 40 })
+  --     local diff = MiniStatusline.section_diff({ trunc_width = 75 })
+  --     local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
+  --     local lsp = MiniStatusline.section_lsp({ trunc_width = 75 })
+  --
+  --     -- Caminho abreviado personalizado
+  --     -- local filename = vim.fn.pathshorten(vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":~:."), 1)
+  --     local filepath = vim.fn.pathshorten(vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":~:."), 1)
+  --     local filename = filepath .. (vim.bo.modified and "[+]" or "") .. (vim.bo.readonly and "[RO]" or "")
+  --
+  --     local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+  --     local location = MiniStatusline.section_location({ trunc_width = 75 })
+  --     local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
+  --
+  --     return MiniStatusline.combine_groups({
+  --       { hl = mode_hl, strings = { mode } },
+  --       { hl = "MiniStatuslineDevinfo", strings = { git, diff, diagnostics, lsp } },
+  --       "%<",
+  --       { hl = "MiniStatuslineFilename", strings = { filename } },
+  --       "%=",
+  --       { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+  --       { hl = mode_hl, strings = { search, location } },
+  --     })
+  --   end,
+  --
+  --   -- active = function()
+  --   --   local MiniStatusline = require("mini.statusline")
+  --   --   local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+  --   --   local git = MiniStatusline.section_git({ trunc_width = 40 })
+  --   --   local diff = MiniStatusline.section_diff({ trunc_width = 75 })
+  --   --   local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
+  --   --   local lsp = MiniStatusline.section_lsp({ trunc_width = 75 })
+  --   --   local filename = "%t" -- Só o nome do arquivo
+  --   --   local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+  --   --   local location = MiniStatusline.section_location({ trunc_width = 75 })
+  --   --   local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
+  --   --
+  --   --   return MiniStatusline.combine_groups({
+  --   --     { hl = mode_hl, strings = { mode } },
+  --   --     { hl = "MiniStatuslineDevinfo", strings = { git, diff, diagnostics, lsp } },
+  --   --     "%<",
+  --   --     { hl = "MiniStatuslineFilename", strings = { filename } },
+  --   --     "%=",
+  --   --     { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+  --   --     { hl = mode_hl, strings = { search, location } },
+  --   --   })
+  --   -- end,
+  -- },
+})
 
 -- You can configure sections in the statusline by overriding their
 -- default behavior. For example, here we set the section for
@@ -20,6 +74,9 @@ statusline.section_location = function()
   return "%2l(%2p%%):%-2v"
 end
 
+-- -- Move statusline to the top (winbar).
+-- vim.opt.laststatus = 0
+-- vim.opt.winbar = "%{%v:lua.MiniStatusline.active()%}"
 
 -- NOTE:
 -- Uncomment the setup below only if you choose to run the mini.snppets engine in `blink.cmp`.
@@ -62,15 +119,15 @@ require("mini.ai").setup({
 require("mini.surround").setup({
   -- Module mappings. Use `''` (empty string) to disable one.
   mappings = {
-    add = "<leader>sa",            -- Add surrounding in Normal and Visual modes
-    delete = "<leader>sd",         -- Delete surrounding
-    find = "<leader>sf",           -- Find surrounding (to the right)
-    find_left = "<leader>sF",      -- Find surrounding (to the left)
-    highlight = "sh",              -- Highlight surrounding
-    replace = "<leader>sr",        -- Replace surrounding
+    add = "<leader>sa", -- Add surrounding in Normal and Visual modes
+    delete = "<leader>sd", -- Delete surrounding
+    find = "<leader>sf", -- Find surrounding (to the right)
+    find_left = "<leader>sF", -- Find surrounding (to the left)
+    highlight = "sh", -- Highlight surrounding
+    replace = "<leader>sr", -- Replace surrounding
     update_n_lines = "<leader>sn", -- Update `n_lines`
-    suffix_last = "l",             -- Suffix to search with "prev" method
-    suffix_next = "n",             -- Suffix to search with "next" method
+    suffix_last = "l", -- Suffix to search with "prev" method
+    suffix_next = "n", -- Suffix to search with "next" method
   },
   -- Number of lines within which textobject is searched
   n_lines = 20,
@@ -115,7 +172,7 @@ MiniFiles.setup({
 
 -- Keybindings
 vim.keymap.set("n", "<leader>e", "<cmd>lua MiniFiles.open()<CR>", { desc = "Toggle mini file explorer" }) -- toggle file explorer
-vim.keymap.set("n", "-", "<cmd>lua MiniFiles.open()<CR>", { desc = "Toggle mini file explorer" })         -- toggle file explorer
+vim.keymap.set("n", "-", "<cmd>lua MiniFiles.open()<CR>", { desc = "Toggle mini file explorer" }) -- toggle file explorer
 vim.keymap.set("n", "<leader>ef", function()
   MiniFiles.open(vim.api.nvim_buf_get_name(0), false)
   MiniFiles.reveal_cwd()

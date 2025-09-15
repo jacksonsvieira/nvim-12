@@ -8,18 +8,18 @@ local settings = {
   ---@type false | "classic" | "modern" | "helix"
   preset = "helix",
   plugins = {
-    marks = false,     -- shows a list of your marks on ' and `
+    marks = false, -- shows a list of your marks on ' and `
     registers = false, -- shows your registers on " in NORMAL or <C-r> in INSERT mode
     -- The presets plugin, adds help for a bunch of default keybindings in Neovim
     -- No actual key bindings are created
     presets = {
-      operators = true,    -- adds help for operators like d, y, ... and registers them for motion / text object completion
-      motions = true,      -- adds help for motions
+      operators = true, -- adds help for operators like d, y, ... and registers them for motion / text object completion
+      motions = true, -- adds help for motions
       text_objects = true, -- help for text objects triggered after entering an operator
-      windows = true,      -- default bindings on <c-w>
-      nav = true,          -- misc bindings to work with windows
-      z = true,            -- bindings for folds, spelling and others prefixed with z
-      g = true,            -- bindings for prefixed with g
+      windows = true, -- default bindings on <c-w>
+      nav = true, -- misc bindings to work with windows
+      z = true, -- bindings for folds, spelling and others prefixed with z
+      g = true, -- bindings for prefixed with g
     },
   },
   show_help = true, -- show help message on the command line when the popup is visible
@@ -52,8 +52,8 @@ local function setup_keybindings()
     -- NORMAL mode.
     {
       mode = { "n" },
-      { "<leader>c", "<cmd>bdelete<cr>",  desc = "[c]lose buffer" },
-      { "<leader>q", "<cmd>q<cr>",        desc = "[q]uit window" },
+      { "<leader>c", "<cmd>Bdelete<cr>", desc = "[c]lose buffer" },
+      { "<leader>q", "<cmd>q<cr>", desc = "[q]uit window" },
       { "<leader>s", group = "[S]pelling" }, -- group
       {
         name = "[S]pelling",
@@ -66,58 +66,57 @@ local function setup_keybindings()
         },
         { "<leader>se", "<cmd>setlocal spell! spelllang=en_us<cr>", desc = "[e]nglish [s]pelling" },
         { "<leader>sp", "<cmd>setlocal spell! spelllang=pt_br<cr>", desc = "[p]ortuguês [s]pelling" },
-        { "<leader>sf", "<cmd>setlocal spell! spelllang=fr<cr>",    desc = "[f]rançais [s]pelling" },
+        { "<leader>sf", "<cmd>setlocal spell! spelllang=fr<cr>", desc = "[f]rançais [s]pelling" },
         -- More spelling keybindings in snacks.lua
       },
       -- Commenting this out to support `ws` (save workspacwe).
-      -- { "<leader>wa", "<cmd>wa!<cr>",                             desc = "[W]rite [A]ll open buffers to disk" },
-      { "<leader>+",  "<C-a>",                                    desc = "Increment number on line." },
-      { "<leader>-",  "<C-x>",                                    desc = "Decrement number on line." },
+      { "<leader>+", "<C-a>", desc = "Increment number on line." },
+      { "<leader>-", "<C-x>", desc = "Decrement number on line." },
 
       -- window management
-      { "<leader>sv", "<C-w>v",                                   desc = "[s]plit window [v]ertically" },   -- split window vertically
-      { "<leader>sh", "<C-w>s",                                   desc = "[s]plit window [h]orizontally" }, -- split window horizontally
-      { "<leader>s=", "<C-w>=",                                   desc = "Make [s]plits equal [=] size" },  -- make split windows equal width & height
-      { "<leader>sc", "<cmd>close<CR>",                           desc = "[c]lose current [s]plit" },       -- close current split window
+      { "<leader>sv", "<C-w>v", desc = "[s]plit window [v]ertically" }, -- split window vertically
+      { "<leader>sh", "<C-w>s", desc = "[s]plit window [h]orizontally" }, -- split window horizontally
+      { "<leader>s=", "<C-w>=", desc = "Make [s]plits equal [=] size" }, -- make split windows equal width & height
+      { "<leader>sc", "<cmd>close<CR>", desc = "[c]lose current [s]plit" }, -- close current split window
 
       -- -----------------------------------------------------------------------------------------
       -- GIT related
       -- -----------------------------------------------------------------------------------------
-      { "<leader>G",  group = "[G]itsigns" }, -- group
+      { "<leader>G", group = "[G]itsigns" }, -- group
       -- Gitsigns keybindings set in gitsigns.lua file.
 
       -- =====================================================
       -- Snacks picker (finders)
       -- =====================================================
-      { "<leader>f",  group = "[f]inding" }, -- group
+      { "<leader>f", group = "[f]inding" }, -- group
       -- Finding keybindings are set in snacks.lua file.
 
       -- =====================================================
       -- Git related 2 (Snacks)
       -- =====================================================
-      { "<leader>g",  group = "Snacks [g]it" }, -- group
+      { "<leader>g", group = "Snacks [g]it" }, -- group
       -- Git related keybindings are set in snacks.lua file.
 
       -- =====================================================
       -- Workspace (session) Management
       -- =====================================================
-      { "<leader>w",  group = "[w]orkspaces" }, -- group
+      { "<leader>w", group = "[w]orkspaces" }, -- group
 
       -- -----------------------------------------------------------------------------------------
       -- LSP related
       -- -----------------------------------------------------------------------------------------
-      { "<leader>l",  group = "[l]SP" }, -- group
-      { "<leader>la", "<cmd>lua vim.lsp.buf.rename()<cr>",        desc = "Smart ren[a]me" },
-      { "<leader>lc", "<cmd>lua vim.lsp.buf.code_action()<cr>",   desc = "List [c]ode actions" },
-      { "<leader>lf", "<cmd>lua vim.lsp.buf.format()<cr>",        desc = "[f]ormat buffer" },
-      { "<leader>lh", "<cmd>lua vim.lsp.buf.hover()<cr>",         desc = "Show [h]elp" },
+      { "<leader>l", group = "[l]SP" }, -- group
+      { "<leader>la", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "Smart ren[a]me" },
+      { "<leader>lc", "<cmd>lua vim.lsp.buf.code_action()<cr>", desc = "List [c]ode actions" },
+      { "<leader>lf", "<cmd>lua vim.lsp.buf.format()<cr>", desc = "[f]ormat buffer" },
+      { "<leader>lh", "<cmd>lua vim.lsp.buf.hover()<cr>", desc = "Show [h]elp" },
       { "<leader>ll", "<cmd>lua vim.diagnostic.open_float()<cr>", desc = "Show [l]ine diagnostic" },
       {
         "<leader>ly",
         function()
           vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
         end,
-        desc = "Toggle inla[y]"
+        desc = "Toggle inla[y]",
       },
       {
         "<leader>ln",
@@ -187,8 +186,8 @@ local function setup_keybindings()
         end,
         desc = "Turn on automatic [f]ormatting",
       },
-      { "<leader>yw", ":setlocal wrap<cr>",           desc = "[w]rap lines" },
-      { "<leader>yn", ":setlocal number<cr>",         desc = "Turn on [n]umbering" },
+      { "<leader>yw", ":setlocal wrap<cr>", desc = "[w]rap lines" },
+      { "<leader>yn", ":setlocal number<cr>", desc = "Turn on [n]umbering" },
       { "<leader>yr", ":setlocal relativenumber<cr>", desc = "Turn on [r]elative numbering" },
       {
         "<leader>yt",
@@ -197,7 +196,7 @@ local function setup_keybindings()
       },
 
       -- NO counterpart
-      { "<leader>n",  group = "[n]o (toggle off stuff)" }, -- group
+      { "<leader>n", group = "[n]o (toggle off stuff)" }, -- group
       {
         "<leader>nf",
         function()
@@ -206,8 +205,8 @@ local function setup_keybindings()
         end,
         desc = "Turn off automatic [f]ormatting",
       },
-      { "<leader>nw", ":setlocal nowrap<cr>",           desc = "Don't [w]rap lines" },
-      { "<leader>nn", ":setlocal nonumber<cr>",         desc = "Turn off [n]umbering" },
+      { "<leader>nw", ":setlocal nowrap<cr>", desc = "Don't [w]rap lines" },
+      { "<leader>nn", ":setlocal nonumber<cr>", desc = "Turn off [n]umbering" },
       { "<leader>nr", ":setlocal norelativenumber<cr>", desc = "Turn off [r]elative numbering" },
       {
         "<leader>nt",
@@ -219,78 +218,80 @@ local function setup_keybindings()
     -- VISUAL mode
     {
       mode = { "v" },
-      { "<C-s>",     "<C-c><cmd>w!<cr>", desc = "[s]ave current buffer" },
-      { "<",         "<gv",              desc = "unindent line" },
-      { ">",         ">gv",              desc = "indent line" },
+      { "<C-s>", "<C-c><cmd>w!<cr>", desc = "[s]ave current buffer" },
+      { "<C-S>", "<C-c><cmd>wa!<cr>", desc = "[W]rite [A]ll open buffers to disk" },
+      { "<", "<gv", desc = "unindent line" },
+      { ">", ">gv", desc = "indent line" },
       -- Maintain the cursor position when yanking a visual selection
       -- http://ddrscott.github.io/blog/2016/yank-without-jank/
-      { "y",         "myy`y",            desc = "yank without moving" },
-      { "Y",         "myY`y",            desc = "yank without moving" },
+      { "y", "myy`y", desc = "yank without moving" },
+      { "Y", "myY`y", desc = "yank without moving" },
       -- Paste replace visual selection without copying it
-      { "p",         '"_dP',             desc = "Replace visual selection" },
-      { "<leader>p", '"_dP',             desc = "Replace visual selection" },
-      { "<leader>+", "<C-a>",            desc = "Increment [+] number on line." },
-      { "<leader>-", "<C-x>",            desc = "Decrement [-] number on line." },
+      { "p", '"_dP', desc = "Replace visual selection" },
+      { "<leader>p", '"_dP', desc = "Replace visual selection" },
+      { "<leader>+", "<C-a>", desc = "Increment [+] number on line." },
+      { "<leader>-", "<C-x>", desc = "Decrement [-] number on line." },
     },
 
     -- NORMAL mode withouth <leader>
     {
       mode = { "n" },
       -- Remove highlight from previous search.
-      { "<esc>",     "<cmd>nohlsearch<cr>",               desc = "Turn off highlighted term" },
+      { "<esc>", "<cmd>nohlsearch<cr>", desc = "Turn off highlighted term" },
       -- Navigate buffers
-      { "<tab>",     "<cmd>bnext<cr>",                    desc = "Next buffer" },
-      { "<s-tab>",   "<cmd>bprevious<cr>",                desc = "Previous buffer" },
-      { "=",         "<cmd>lua vim.lsp.buf.format()<cr>", desc = "[f]ormat buffer" },
+      { "<tab>", "<cmd>bnext<cr>", desc = "Next buffer" },
+      { "<s-tab>", "<cmd>bprevious<cr>", desc = "Previous buffer" },
+      { "=", "<cmd>lua vim.lsp.buf.format()<cr>", desc = "[f]ormat buffer" },
 
       -- These commands will move the current buffer backwards or forwards in the bufferline
-      { "[b",        "<CMD>BufferLineMoveNext<CR>",       desc = "Move current buffer forwards" },
-      { "]b",        "<CMD>BufferLineMovePrev<CR>",       desc = "Move current buffer backwards" },
+      { "[b", "<CMD>BufferLineMoveNext<CR>", desc = "Move current buffer forwards" },
+      { "]b", "<CMD>BufferLineMovePrev<CR>", desc = "Move current buffer backwards" },
 
       -- Standard Operations
-      { "<C-s>",     "<cmd>w!<cr>",                       desc = "[s]ave current buffer" },
-      { "<C-q>",     "<cmd>q!<cr>",                       desc = "Force [q]uit" },
+      { "<C-s>", "<cmd>w!<cr>", desc = "[s]ave current buffer" },
+      { "<C-S>", "<cmd>wa!<cr>", desc = "[W]rite [A]ll open buffers to disk" },
+      { "<C-q>", "<cmd>q!<cr>", desc = "Force [q]uit" },
       -- Fix * (Keep the cursor position, don't move to next match)
-      { "*",         "*N",                                desc = "Keep the cursor position, don't move to next match" },
+      { "*", "*N", desc = "Keep the cursor position, don't move to next match" },
       -- Fix n and N. Keeping cursor in center
-      { "n",         "nzz",                               desc = "Move forward but keeping cursor in center" },
-      { "N",         "Nzz",                               desc = "Move backward but keeping cursor in center" },
+      { "n", "nzz", desc = "Move forward but keeping cursor in center" },
+      { "N", "Nzz", desc = "Move backward but keeping cursor in center" },
 
       -- { "<leader>ql", "<CMD> lua vim.diagnostic.setloclist()<cr>", desc = "Show diaggnostics in Quickfix" },
       --
 
       -- window navigation
-      { "<C-h>",     "<C-w>h",                            desc = "Move to left split" },
-      { "<C-j>",     "<C-w>j",                            desc = "Move to below split" },
+      { "<C-h>", "<C-w>h", desc = "Move to left split" },
+      { "<C-j>", "<C-w>j", desc = "Move to below split" },
       --  Most Language Servers support renaming across files, etc.
-      { "<C-k>",     "<C-w>k",                            desc = "Move to above split" },
-      { "<C-l>",     "<C-w>l",                            desc = "Move to right split" },
-      { "<c-h>",     "<cmd>TmuxNavigateLeft<cr>",         desc = "Move to left pane" },
-      { "<c-j>",     "<cmd>TmuxNavigateDown<cr>",         desc = "Move to below pane" },
-      { "<c-k>",     "<cmd>TmuxNavigateUp<cr>",           desc = "Move to above pane" },
-      { "<c-l>",     "<cmd>TmuxNavigateRight<cr>",        desc = "Move to right pane" },
+      { "<C-k>", "<C-w>k", desc = "Move to above split" },
+      { "<C-l>", "<C-w>l", desc = "Move to right split" },
+      { "<c-h>", "<cmd>TmuxNavigateLeft<cr>", desc = "Move to left pane" },
+      { "<c-j>", "<cmd>TmuxNavigateDown<cr>", desc = "Move to below pane" },
+      { "<c-k>", "<cmd>TmuxNavigateUp<cr>", desc = "Move to above pane" },
+      { "<c-l>", "<cmd>TmuxNavigateRight<cr>", desc = "Move to right pane" },
 
       -- window resizing
-      { "<C-Up>",    "<cmd>resize -2<CR>",                desc = "Resize split up" },
-      { "<C-Down>",  "<cmd>resize +2<CR>",                desc = "Resize split down" },
-      { "<C-Left>",  "<cmd>vertical resize +2<CR>",       desc = "Resize split left" },
-      { "<C-Right>", "<cmd>vertical resize -2<CR>",       desc = "Resize split right" },
+      { "<C-Up>", "<cmd>resize -2<CR>", desc = "Resize split up" },
+      { "<C-Down>", "<cmd>resize +2<CR>", desc = "Resize split down" },
+      { "<C-Left>", "<cmd>vertical resize +2<CR>", desc = "Resize split left" },
+      { "<C-Right>", "<cmd>vertical resize -2<CR>", desc = "Resize split right" },
 
       -- Centralized half page down/up (from ThePrimeagen)
-      { "<C-d>",     "<C-d>zz",                           desc = "Move half page down and center." },
-      { "<C-u>",     "<C-u>zz",                           desc = "Move half page up and center." },
-      { "<C-f>",     "<C-f>zz",                           desc = "Move full page down and center." },
-      { "<C-b>",     "<C-b>zz",                           desc = "Move full page up and center." },
+      { "<C-d>", "<C-d>zz", desc = "Move half page down and center." },
+      { "<C-u>", "<C-u>zz", desc = "Move half page up and center." },
+      { "<C-f>", "<C-f>zz", desc = "Move full page down and center." },
+      { "<C-b>", "<C-b>zz", desc = "Move full page up and center." },
 
       -- Move buffers around (conflict with tmux A-h/A-l.)
-      { "<A-Down>",  "<C-w>J",                            desc = "Move buffer down" },
-      { "<A-Up>",    "<C-w>K",                            desc = "Move buffer up" },
-      { "<A-Left>",  "<C-w>H",                            desc = "Move buffer left" },
-      { "<A-Right>", "<C-w>L",                            desc = "Move buffer right" },
+      { "<A-Down>", "<C-w>J", desc = "Move buffer down" },
+      { "<A-Up>", "<C-w>K", desc = "Move buffer up" },
+      { "<A-Left>", "<C-w>H", desc = "Move buffer left" },
+      { "<A-Right>", "<C-w>L", desc = "Move buffer right" },
 
       -- Easy splits
-      { "\\",        "<CMD>split<cr>",                    desc = "Horizontal split" },
-      { "|",         "<CMD>vsplit<cr>",                   desc = "Vertical split" },
+      { "\\", "<CMD>split<cr>", desc = "Horizontal split" },
+      { "|", "<CMD>vsplit<cr>", desc = "Vertical split" },
 
       -- -- vimimpaired inspired
       -- { "]<space>", "o", desc = "Insert a blank line above" },
@@ -299,30 +300,30 @@ local function setup_keybindings()
       -- Move line up and down
       -- { "<A-j>",     ":move .+1<CR>",                     desc = "Move line down" },
       -- { "<A-k>",     ":move .-2<CR>",                     desc = "Move line up" },
-      { "<A-j>",     "<CMD>cprevious<CR>",                desc = "Previous quickfix entry" },
-      { "<A-k>",     "<CMD>cnext<CR>",                    desc = "Next quickfix entry" },
+      { "<A-j>", "<CMD>cprevious<CR>", desc = "Previous quickfix entry" },
+      { "<A-k>", "<CMD>cnext<CR>", desc = "Next quickfix entry" },
 
       -- Quickfix list navigation
-      { "[q",        "<CMD>cprevious<CR>",                desc = "Previous quickfix entry" },
-      { "]q",        "<CMD>cnext<CR>",                    desc = "Next quickfix entry" },
-      { "[Q",        "<CMD>cfirst<CR>",                   desc = "First quickfix entry" },
-      { "]Q",        "<CMD>clast<CR>",                    desc = "Last quickfix entry" },
+      { "[q", "<CMD>cprevious<CR>", desc = "Previous quickfix entry" },
+      { "]q", "<CMD>cnext<CR>", desc = "Next quickfix entry" },
+      { "[Q", "<CMD>cfirst<CR>", desc = "First quickfix entry" },
+      { "]Q", "<CMD>clast<CR>", desc = "Last quickfix entry" },
 
       -- location list navigation
-      { "[l",        "<CMD>lprevious<CR>",                desc = "Previous loclist entry" },
-      { "]l",        "<CMD>lnext<CR>",                    desc = "Next loclist entry" },
-      { "[L",        "<CMD>lfirst<CR>",                   desc = "First loclist entry" },
-      { "]L",        "<CMD>llast<CR>",                    desc = "Last loclist entry" },
+      { "[l", "<CMD>lprevious<CR>", desc = "Previous loclist entry" },
+      { "]l", "<CMD>lnext<CR>", desc = "Next loclist entry" },
+      { "[L", "<CMD>lfirst<CR>", desc = "First loclist entry" },
+      { "]L", "<CMD>llast<CR>", desc = "Last loclist entry" },
 
       -- tag list navigation
-      { "[t",        "<CMD>tprevious<CR>",                desc = "Previous tag" },
-      { "]t",        "<CMD>tnext<CR>",                    desc = "Next tag" },
-      { "[T",        "<CMD>tfirst<CR>",                   desc = "First tag" },
-      { "]T",        "<CMD>tlast<CR>",                    desc = "Last tag" },
+      { "[t", "<CMD>tprevious<CR>", desc = "Previous tag" },
+      { "]t", "<CMD>tnext<CR>", desc = "Next tag" },
+      { "[T", "<CMD>tfirst<CR>", desc = "First tag" },
+      { "]T", "<CMD>tlast<CR>", desc = "Last tag" },
 
       -- Buffer list navigation
-      { "[B",        "<CMD>bfirst<CR>",                   desc = "First buffer" },
-      { "]B",        "<CMD>blast<CR>",                    desc = "Last buffer" },
+      { "[B", "<CMD>bfirst<CR>", desc = "First buffer" },
+      { "]B", "<CMD>blast<CR>", desc = "Last buffer" },
     },
 
     -- VERTICAL visual block
@@ -341,6 +342,7 @@ local function setup_keybindings()
       mode = { "i" },
       -- Save buffer.
       { "<C-s>", "<esc><CMD>w!<cr>", desc = "Force [s]ave" },
+      { "<C-S>", "<esc><cmd>wa!<cr>", desc = "[W]rite [A]ll open buffers to disk" },
     },
   }) -- End of add()
 end

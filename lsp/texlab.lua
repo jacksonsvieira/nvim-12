@@ -165,7 +165,7 @@ return {
     },
   },
   on_attach = function(client, bufnr)
-    print("Attached successfully!!")
+    print("Texlab LSP client attached successfully!!")
     for _, cmd in ipairs({
       { name = 'TexlabBuild',             fn = buf_build,                    desc = 'Build the current buffer' },
       { name = 'TexlabForward',           fn = buf_search,                   desc = 'Forward search from current position' },

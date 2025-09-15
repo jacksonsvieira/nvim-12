@@ -14,7 +14,7 @@ require("plugins.interface.snacks")
 require("plugins.interface.tmux-navigator")
 require("plugins.interface.which-key")
 -- require("plugins.interface.better-escape")
--- require("plugins.interface.bufdelete")
+require("plugins.interface.bufdelete")
 
 -- =========================================================
 -- Programming
