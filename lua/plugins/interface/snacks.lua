@@ -8,8 +8,8 @@ require("snacks").setup({
     enabled = true,
     exclude = { "latex" },
   },
-  notifier = { enable = true },      -- pretty `vim.notify`
-  input = { enabled = true },        -- better `vim.ui.input`
+  notifier = { enable = true }, -- pretty `vim.notify`
+  input = { enabled = true }, -- better `vim.ui.input`
   statuscolumn = { enabled = true }, -- pretty statuscolumn
   -- scroll = { enable = true }, -- smooth scrolling
 
@@ -55,9 +55,9 @@ require("snacks").setup({
           border = "rounded",
           title = "{title}",
           title_pos = "center",
-          { win = "input",   height = 1,          border = "bottom" },
-          { win = "list",    border = "none" },
-          { win = "preview", title = "{preview}", width = 0.6,      height = 0.4, border = "top" },
+          { win = "input", height = 1, border = "bottom" },
+          { win = "list", border = "none" },
+          { win = "preview", title = "{preview}", width = 0.6, height = 0.4, border = "top" },
         },
       },
       telescope = {
@@ -102,7 +102,7 @@ require("snacks").setup({
           { win = "input", height = 1, border = "bottom" },
           {
             box = "horizontal",
-            { win = "list",    border = "none" },
+            { win = "list", border = "none" },
             { win = "preview", title = "{preview}", width = 0.5, border = "left" },
           },
         },
@@ -123,6 +123,9 @@ require("snacks").setup({
     convert = {
       notify = true,
       command = "magick",
+    },
+    math = {
+      enable = true,
     },
   },
 })
@@ -227,7 +230,7 @@ vim.keymap.set("n", "<leader>fN", function()
     layout = "ivy",
     on_show = function()
       vim.cmd.stopinsert()
-    end
+    end,
   })
 end, { desc = "[N]otifications" })
 
@@ -280,7 +283,7 @@ vim.keymap.set("n", "<leader>le", function()
     layout = "sidebar",
     on_show = function()
       vim.cmd.stopinsert()
-    end
+    end,
   })
 end, { desc = "List [e]rros (diagnostics) of current buffer" })
 
@@ -302,7 +305,7 @@ vim.keymap.set("n", "<leader>lr", function()
   Snacks.picker.lsp_references({
     on_show = function()
       vim.cmd.stopinsert()
-    end
+    end,
   })
 end, { desc = "List [r]eferences" })
 
@@ -324,7 +327,7 @@ vim.keymap.set("n", "<leader>lx", function()
   Snacks.picker.diagnostics({
     on_show = function()
       vim.cmd.stopinsert()
-    end
+    end,
   })
 end, { desc = "[x]-ray diagnostic all files" })
 
@@ -332,6 +335,6 @@ vim.keymap.set("n", "<leader>lX", function()
   Snacks.picker.diagnostics_buffer({
     on_show = function()
       vim.cmd.stopinsert()
-    end
+    end,
   })
 end, { desc = "[x]-ray diagnostic this buffer" })

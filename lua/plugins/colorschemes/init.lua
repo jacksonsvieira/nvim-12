@@ -11,5 +11,6 @@
 -- ==========[ nightfox options ]============
 require("plugins.colorschemes.nightfox")
 -- vim.cmd("colorscheme nightfox")
-vim.cmd("colorscheme nordfox")
+-- vim.cmd("colorscheme nordfox")
+vim.cmd("colorscheme duskfox")
 -- vim.cmd("colorscheme terafox")
