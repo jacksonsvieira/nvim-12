@@ -15,6 +15,8 @@ local treesitter_config = {
     "rust",
     "markdown",
     "regex",
+    "python",
+    "typescript",
   },
   -- Automatically install missing parsers when entering buffer
   auto_install = false, -- Turn this off to remove annoying message "all parsers are up-to-date"
@@ -23,7 +25,7 @@ local treesitter_config = {
   -- integration with autopairs.
   autopairs = { enable = true },
   highlight = {
-    enable = true,        -- false will disable the whole extension
+    enable = true, -- false will disable the whole extension
     disable = { "help" }, -- list of language that will be disabled
     additional_vim_regex_highlighting = true,
   },

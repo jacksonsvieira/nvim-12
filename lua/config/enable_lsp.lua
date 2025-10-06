@@ -22,6 +22,7 @@ local servers = {
   "marksman",
   "rust_analyzer",
   "texlab",
+  "python",
   -- Add other servers when needed. Need to download config file, though.
   -- 'pyright',
 }
